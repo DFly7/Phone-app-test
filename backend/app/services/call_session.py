@@ -1,3 +1,4 @@
+import asyncio
 import base64
 import json
 
@@ -24,6 +25,7 @@ class CallSessionManager:
         self._audio_buffer = bytearray()
         self._is_ai_speaking = False
         self._cancelled = False
+        self._speak_task: asyncio.Task | None = None
 
         self._llm = get_llm_provider(
             self._settings.call_llm_provider,
@@ -45,10 +47,10 @@ class CallSessionManager:
         await self._send({"type": "call_started"})
         logger.info("call_started", user_id=self._user_id[:8])
 
-        # AI speaks first
-        await self._ai_speak()
+        # Start AI opening concurrently with the receive loop
+        self._speak_task = asyncio.create_task(self._ai_speak())
 
-        # Listen for messages from iOS
+        # Receive loop runs concurrently with any active speak task
         try:
             while not self._cancelled:
                 raw = await self._ws.receive_text()
@@ -57,6 +59,8 @@ class CallSessionManager:
         except Exception:
             logger.info("websocket_closed", user_id=self._user_id[:8])
         finally:
+            if self._speak_task:
+                self._speak_task.cancel()
             if not self._cancelled:
                 await self._end_call("hangup")
 
@@ -70,6 +74,8 @@ class CallSessionManager:
         elif msg_type == "interrupt":
             logger.info("user_interrupted", user_id=self._user_id[:8])
             self._is_ai_speaking = False
+            if self._speak_task and not self._speak_task.done():
+                self._speak_task.cancel()
             await self._send({"type": "clear_buffer"})
 
         elif msg_type == "hangup":
@@ -101,7 +107,7 @@ class CallSessionManager:
         self._messages.append({"role": "user", "content": result.text})
         logger.info("user_transcript", text=result.text[:50], user_id=self._user_id[:8])
 
-        await self._ai_speak()
+        self._speak_task = asyncio.create_task(self._ai_speak())
 
     async def _ai_speak(self):
         """Generate LLM response, convert to speech, stream audio chunks."""
