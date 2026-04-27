@@ -6,7 +6,7 @@ class TTSProvider(ABC):
     """Abstract base for text-to-speech providers."""
 
     @abstractmethod
-    async def synthesize(self, text: str) -> AsyncIterator[bytes]:
+    def synthesize(self, text: str) -> AsyncIterator[bytes]:
         """Convert text to audio bytes, yielding chunks as available."""
         ...
 
