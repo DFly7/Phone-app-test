@@ -18,10 +18,12 @@ its own tests — create a dedicated sub-router file and mount it with
 
 from fastapi import APIRouter, Depends, HTTPException
 
+from app.api.v1.call import router as call_router
 from app.core.auth import AuthenticatedClient, get_authenticated_client, verify_jwt
 from app.schemas.profile import ProfileOut, ProfileUpdate
 
 api_router = APIRouter()
+api_router.include_router(call_router)
 
 
 @api_router.get("/ping")
