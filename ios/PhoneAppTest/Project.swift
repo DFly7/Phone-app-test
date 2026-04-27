@@ -1,7 +1,7 @@
 import ProjectDescription
 
 let project = Project(
-    name: "StarterApp",
+    name: "PhoneAppTest",
     settings: .settings(
         configurations: [
             .debug(name: "Debug", xcconfig: "Config-Debug.xcconfig"),
@@ -10,7 +10,7 @@ let project = Project(
     ),
     targets: [
         .target(
-            name: "StarterApp",
+            name: "PhoneAppTest",
             destinations: .iOS,
             product: .app,
             // Resolved at build time from Config-Debug/Release.xcconfig
@@ -64,12 +64,12 @@ let project = Project(
                     "UIInterfaceOrientationLandscapeRight",
                 ]),
             ]),
-            sources: ["StarterApp/**/*.swift"],
+            sources: ["PhoneAppTest/**/*.swift"],
             resources: [
-                "StarterApp/Assets.xcassets",
-                "StarterApp/PrivacyInfo.xcprivacy",
+                "PhoneAppTest/Assets.xcassets",
+                "PhoneAppTest/PrivacyInfo.xcprivacy",
             ],
-            entitlements: .file(path: "StarterApp.entitlements"),
+            entitlements: .file(path: "PhoneAppTest.entitlements"),
             dependencies: [
                 .external(name: "Supabase"),
                 .external(name: "PostHog"),
@@ -95,14 +95,14 @@ let project = Project(
             )
         ),
         .target(
-            name: "StarterAppTests",
+            name: "PhoneAppTestTests",
             destinations: .iOS,
             product: .unitTests,
-            bundleId: "com.example.StarterAppTests",
+            bundleId: "com.example.phoneapptestTests",
             deploymentTargets: .iOS("17.0"),
-            sources: ["StarterAppTests/**/*.swift"],
+            sources: ["PhoneAppTestTests/**/*.swift"],
             dependencies: [
-                .target(name: "StarterApp"),
+                .target(name: "PhoneAppTest"),
             ],
             settings: .settings(
                 base: [
@@ -110,41 +110,41 @@ let project = Project(
                     "BUNDLE_LOADER": "$(TEST_HOST)",
                     "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
                     "SWIFT_VERSION": "5.0",
-                    "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/StarterApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/StarterApp",
+                    "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/PhoneAppTest.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PhoneAppTest",
                 ]
             )
         ),
         .target(
-            name: "StarterAppUITests",
+            name: "PhoneAppTestUITests",
             destinations: .iOS,
             product: .uiTests,
-            bundleId: "com.example.StarterAppUITests",
+            bundleId: "com.example.phoneapptestUITests",
             deploymentTargets: .iOS("17.0"),
-            sources: ["StarterAppUITests/**/*.swift"],
+            sources: ["PhoneAppTestUITests/**/*.swift"],
             dependencies: [
-                .target(name: "StarterApp"),
+                .target(name: "PhoneAppTest"),
             ],
             settings: .settings(
                 base: [
                     "CODE_SIGNING_ALLOWED": "NO",
                     "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
                     "SWIFT_VERSION": "5.0",
-                    "TEST_TARGET_NAME": "StarterApp",
+                    "TEST_TARGET_NAME": "PhoneAppTest",
                 ]
             )
         ),
     ],
     schemes: [
         .scheme(
-            name: "StarterApp",
-            buildAction: .buildAction(targets: [.target("StarterApp")]),
+            name: "PhoneAppTest",
+            buildAction: .buildAction(targets: [.target("PhoneAppTest")]),
             testAction: .targets([
-                .testableTarget(target: .target("StarterAppTests")),
-                .testableTarget(target: .target("StarterAppUITests")),
+                .testableTarget(target: .target("PhoneAppTestTests")),
+                .testableTarget(target: .target("PhoneAppTestUITests")),
             ]),
             runAction: .runAction(
                 configuration: .debug,
-                executable: .target("StarterApp"),
+                executable: .target("PhoneAppTest"),
                 options: .options(storeKitConfigurationPath: "SupportingFiles/Products.storekit")
             )
         ),

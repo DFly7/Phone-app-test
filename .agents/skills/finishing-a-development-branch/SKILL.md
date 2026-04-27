@@ -28,7 +28,7 @@ make validate
 
 ```bash
 make backend-test    # Backend pytest (excludes integration tests)
-make ios-test        # iOS unit tests (StarterAppTests)
+make ios-test        # iOS unit tests (PhoneAppTestTests)
 make lint            # Ruff, mypy, SwiftLint
 ```
 

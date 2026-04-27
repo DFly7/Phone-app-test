@@ -12,7 +12,7 @@ Use **repository secrets** unless you rely on [GitHub Environments](https://docs
 | `SUPABASE_URL` | Yes, for TestFlight distribution | distribute.yml — written into `Config-Release.xcconfig` |
 | `SUPABASE_ANON_KEY` | Yes, for TestFlight distribution | distribute.yml — written into `Config-Release.xcconfig` |
 | `DEVELOPMENT_TEAM` | Yes, for TestFlight distribution | distribute.yml — Apple Developer Team ID |
-| `APP_BUNDLE_ID` | Yes, for TestFlight distribution | distribute.yml — e.g. `com.example.StarterApp` |
+| `APP_BUNDLE_ID` | Yes, for TestFlight distribution | distribute.yml — e.g. `com.example.phoneapptest` |
 | `APPLE_ID` | Yes, for TestFlight distribution | distribute.yml — Apple ID email for App Store Connect |
 | `MATCH_GIT_URL` | Yes, for TestFlight distribution | distribute.yml — HTTPS URL of the Fastlane Match certs repo |
 | `MATCH_PASSWORD` | Yes, for TestFlight distribution | distribute.yml — encryption passphrase for the Match repo |
@@ -36,7 +36,7 @@ Triggered by a version tag (`git tag v1.0.0 && git push --tags`) or `workflow_di
 | `SUPABASE_URL` | Full Supabase project URL (`https://<ref>.supabase.co`). Written into `Config-Release.xcconfig`. |
 | `SUPABASE_ANON_KEY` | Supabase `anon` public key. Written into `Config-Release.xcconfig`. |
 | `DEVELOPMENT_TEAM` | Apple Developer Team ID (10-character string from developer.apple.com). |
-| `APP_BUNDLE_ID` | App bundle identifier, e.g. `com.example.StarterApp`. |
+| `APP_BUNDLE_ID` | App bundle identifier, e.g. `com.example.phoneapptest`. |
 | `APPLE_ID` | Apple ID email address associated with your App Store Connect account. |
 | `MATCH_GIT_URL` | HTTPS URL of the private Git repo used by Fastlane Match to store certificates and profiles. |
 | `MATCH_PASSWORD` | Encryption passphrase used by Fastlane Match to encrypt/decrypt the certs repo. |

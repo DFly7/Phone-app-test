@@ -70,8 +70,8 @@ If you use ngrok or Cloudflare instead of instatunnel, replace **Tab 3** and **T
 
 3. **iOS xcconfig** — copy the example file and fill in your values:
    ```sh
-   cp ios/StarterApp/Config.example.xcconfig ios/StarterApp/Config-Debug.xcconfig
-   cp ios/StarterApp/Config.example.xcconfig ios/StarterApp/Config-Release.xcconfig
+   cp ios/PhoneAppTest/Config.example.xcconfig ios/PhoneAppTest/Config-Debug.xcconfig
+   cp ios/PhoneAppTest/Config.example.xcconfig ios/PhoneAppTest/Config-Release.xcconfig
    ```
    Then edit both files and set:
    - `DEVELOPMENT_TEAM` — your 10-character Apple Team ID (find it at developer.apple.com → Account → Membership)
@@ -81,9 +81,9 @@ If you use ngrok or Cloudflare instead of instatunnel, replace **Tab 3** and **T
 
 4. **Generate the Xcode project** — the `.xcodeproj` is not committed; Tuist generates it from `Project.swift`:
    ```sh
-   cd ios/StarterApp
+   cd ios/PhoneAppTest
    tuist install   # fetches SPM dependencies, creates Tuist/Package.resolved
-   tuist generate  # generates StarterApp.xcodeproj
+   tuist generate  # generates PhoneAppTest.xcodeproj
    ```
    Re-run `tuist generate` any time `Project.swift` changes. Re-run `tuist install && tuist generate` when `Tuist/Package.swift` changes (new dependencies).
 
@@ -93,7 +93,7 @@ If you use ngrok or Cloudflare instead of instatunnel, replace **Tab 3** and **T
    BACKEND_SUBDOMAIN="my-backend-api"
    ```
 
-6. **Auth deep links** — `supabase/config.toml` must list your app URL scheme in `additional_redirect_urls` (default: `com.example.starter://`). Keep it in sync with `APIConfig.authRedirectScheme` and `CFBundleURLSchemes` in `Project.swift`.
+6. **Auth deep links** — `supabase/config.toml` must list your app URL scheme in `additional_redirect_urls` (default: `com.example.phoneapptest://`). Keep it in sync with `APIConfig.authRedirectScheme` and `CFBundleURLSchemes` in `Project.swift`.
 
 ---
 

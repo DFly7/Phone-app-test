@@ -73,8 +73,8 @@ iPhone (or Simulator)
 - **Auth flow** — Sign up, sign in, sign out with supabase-swift; session persisted across launches
 - **Authenticated API calls** — `BackendAPIService` attaches the Supabase JWT to every request
 - **Config via xcconfig** — `SUPABASE_URL`, `BACKEND_URL`, and `SUPABASE_ANON_KEY` injected at build time; no secrets in source
-- **Tuist** — `Project.swift` defines the target, dependencies (Supabase, PostHog), URL scheme, and entitlements; generated `.xcodeproj` / `.xcworkspace` are gitignored — run `make ios-gen` and open `StarterApp.xcworkspace` in Xcode
-- **Deep link auth redirect** — `com.example.starter://` URL scheme wired to Supabase auth
+- **Tuist** — `Project.swift` defines the target, dependencies (Supabase, PostHog), URL scheme, and entitlements; generated `.xcodeproj` / `.xcworkspace` are gitignored — run `make ios-gen` and open `PhoneAppTest.xcworkspace` in Xcode
+- **Deep link auth redirect** — `com.example.phoneapptest://` URL scheme wired to Supabase auth
 
 ### FastAPI Backend
 
@@ -122,7 +122,7 @@ iPhone (or Simulator)
 
 ### 0. Rename the project (first-time template users only)
 
-Before anything else, replace every occurrence of `StarterApp`, `com.example.StarterApp`, and `Starter API` with your own app's names:
+Before anything else, replace every occurrence of `PhoneAppTest`, `com.example.phoneapptest`, and `PhoneAppTest API` with your own app's names:
 
 ```sh
 # Run from the repo root (or anywhere inside the repo — the script finds the root automatically)
@@ -133,10 +133,10 @@ The script prompts for four values (all others are derived automatically):
 
 | Prompt | Example | What it replaces |
 |---|---|---|
-| App name (PascalCase) | `TaskFlow` | `StarterApp` everywhere |
-| Bundle ID | `com.acme.taskflow` | `com.example.StarterApp` |
-| API name | `TaskFlow API` | `Starter API` |
-| Supabase local project ID | `task-flow` *(auto-derived)* | `ios-fastapi-supabase-starter` |
+| App name (PascalCase) | `TaskFlow` | `PhoneAppTest` everywhere |
+| Bundle ID | `com.acme.taskflow` | `com.example.phoneapptest` |
+| API name | `TaskFlow API` | `PhoneAppTest API` |
+| Supabase local project ID | `task-flow` *(auto-derived)* | `phone-app-test` |
 
 Preview without changing anything:
 
@@ -144,7 +144,7 @@ Preview without changing anything:
 ./scripts/rename-project.sh --dry-run --app-name TaskFlow --bundle-id com.acme.taskflow
 ```
 
-What it changes: file contents (all tracked text files via `git ls-files`), directory names (`ios/StarterApp/` → `ios/YourApp/`), and file names (`StarterAppApp.swift`, `StarterApp.entitlements`). It also removes stale Tuist-generated artifacts so the next `tuist generate` starts clean.
+What it changes: file contents (all tracked text files via `git ls-files`), directory names (`ios/PhoneAppTest/` → `ios/YourApp/`), and file names (`PhoneAppTestApp.swift`, `PhoneAppTest.entitlements`). It also removes stale Tuist-generated artifacts so the next `tuist generate` starts clean.
 
 **Requirements:** working directory must be clean (`git status` shows nothing) so you can `git reset --hard` if needed.
 
@@ -174,8 +174,8 @@ cp backend/.env.example backend/.env
 # Fill in SUPABASE_PUBLIC_ANON_KEY after step 3
 
 # iOS
-cp ios/StarterApp/Config.example.xcconfig ios/StarterApp/Config-Debug.xcconfig
-cp ios/StarterApp/Config.example.xcconfig ios/StarterApp/Config-Release.xcconfig
+cp ios/PhoneAppTest/Config.example.xcconfig ios/PhoneAppTest/Config-Debug.xcconfig
+cp ios/PhoneAppTest/Config.example.xcconfig ios/PhoneAppTest/Config-Release.xcconfig
 # Edit both: set DEVELOPMENT_TEAM, PRODUCT_BUNDLE_IDENTIFIER, SUPABASE_ANON_KEY, URLs
 ```
 
@@ -201,10 +201,10 @@ If you used `**make dev`** with the default flow, Tuist already ran and the Simu
 
 ```sh
 make ios-gen
-open ios/StarterApp/StarterApp.xcworkspace
+open ios/PhoneAppTest/PhoneAppTest.xcworkspace
 ```
 
-Tuist writes `StarterApp.xcodeproj` and `StarterApp.xcworkspace` under `ios/StarterApp/`; both are generated and gitignored. **Open the `.xcworkspace`** (same as CI and `make ios-test`). Opening only an old or copied `.xcodeproj` can show stale targets and package resolution. If you change Swift package dependencies, run `cd ios/StarterApp && tuist install` before `make ios-gen` (see **Customising**).
+Tuist writes `PhoneAppTest.xcodeproj` and `PhoneAppTest.xcworkspace` under `ios/PhoneAppTest/`; both are generated and gitignored. **Open the `.xcworkspace`** (same as CI and `make ios-test`). Opening only an old or copied `.xcodeproj` can show stale targets and package resolution. If you change Swift package dependencies, run `cd ios/PhoneAppTest && tuist install` before `make ios-gen` (see **Customising**).
 
 Build and run on the Simulator or a physical device (device builds need valid signing and tunnel URLs — see **local-setup.md**).
 
@@ -214,7 +214,7 @@ Build and run on the Simulator or a physical device (device builds need valid si
 
 ```
 .
-├── ios/StarterApp/          # SwiftUI app (Tuist)
+├── ios/PhoneAppTest/          # SwiftUI app (Tuist)
 ├── backend/                 # FastAPI (uv + Docker)
 │   ├── app/
 │   │   ├── api/v1/          # Route handlers
@@ -394,7 +394,7 @@ This triggers the **Distribute to TestFlight** GitHub Action. The build appears 
 - **Rename the app** — update `PRODUCT_BUNDLE_IDENTIFIER` in xcconfig, `CFBundleURLSchemes` in `Project.swift`, and `additional_redirect_urls` in `supabase/config.toml`
 - **Add a migration** — create a file in `supabase/migrations/` following the timestamp naming convention; it runs automatically on `supabase start` and in CI
 - **Add a backend route** — add a handler in `backend/app/api/v1/`, register it in `router.py`
-- **Add a Swift dependency** — add it to `Tuist/Package.swift`, run `cd ios/StarterApp && tuist install`, then `make ios-gen` from the repo root
+- **Add a Swift dependency** — add it to `Tuist/Package.swift`, run `cd ios/PhoneAppTest && tuist install`, then `make ios-gen` from the repo root
 - **Configure Sentry / Resend** — uncomment the relevant lines in `backend/.env` and fill in your keys
 
 ---

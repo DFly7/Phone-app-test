@@ -21,13 +21,13 @@ on:
     paths:
       - "backend/**"
       - "scripts/sync_models.py"
-      - "ios/StarterApp/StarterApp/Models/GeneratedModels.swift"
+      - "ios/PhoneAppTest/PhoneAppTest/Models/GeneratedModels.swift"
       - ".github/workflows/backend-ci.yml"
   pull_request:
     paths:
       - "backend/**"
       - "scripts/sync_models.py"
-      - "ios/StarterApp/StarterApp/Models/GeneratedModels.swift"
+      - "ios/PhoneAppTest/PhoneAppTest/Models/GeneratedModels.swift"
       - ".github/workflows/backend-ci.yml"
   workflow_dispatch:
 

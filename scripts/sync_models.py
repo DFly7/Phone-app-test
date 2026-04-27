@@ -3,12 +3,12 @@
 sync_models.py — Generate Swift Codable structs from Pydantic schemas.
 
 Source of truth : backend/app/schemas/   (Pydantic BaseModel subclasses)
-Generated output: ios/StarterApp/StarterApp/Models/GeneratedModels.swift
+Generated output: ios/PhoneAppTest/PhoneAppTest/Models/GeneratedModels.swift
 
 The script discovers every public BaseModel subclass in the schemas package,
 calls .model_json_schema() on it, maps JSON-Schema types to Swift types, and
 writes a single Swift file that Tuist automatically picks up via its
-`sources: ["StarterApp/**/*.swift"]` glob.
+`sources: ["PhoneAppTest/**/*.swift"]` glob.
 
 Usage (from repo root):
   make sync-models          # generate
@@ -36,7 +36,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 BACKEND_DIR = REPO_ROOT / "backend"
 SCHEMAS_PACKAGE = "app.schemas"
 OUTPUT_FILE = (
-    REPO_ROOT / "ios/StarterApp/StarterApp/Models/GeneratedModels.swift"
+    REPO_ROOT / "ios/PhoneAppTest/PhoneAppTest/Models/GeneratedModels.swift"
 )
 
 # Schema names to skip (FastAPI / Pydantic internal error types).
@@ -339,7 +339,7 @@ def main() -> None:
     OUTPUT_FILE.write_text(output)
     print(f"✓ Written → {rel_path}")
     print()
-    print("  Next: if this is the first run, re-run `tuist generate` in ios/StarterApp/")
+    print("  Next: if this is the first run, re-run `tuist generate` in ios/PhoneAppTest/")
     print("  so Xcode picks up the new Models/ folder.")
 
 

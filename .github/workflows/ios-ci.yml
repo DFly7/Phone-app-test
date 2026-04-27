@@ -7,7 +7,7 @@
 #   A CI step below generates them from Config.example.xcconfig; placeholder values
 #   are sufficient for a Simulator build. Real secrets (SUPABASE_ANON_KEY etc.)
 #   are not needed to compile or run tests on a Simulator.
-# - Deployment target: verify ios/StarterApp/Project.swift matches simulators on
+# - Deployment target: verify ios/PhoneAppTest/Project.swift matches simulators on
 #   the pinned runner (macos-15 + bundled Xcode; adjust OS= below if needed).
 
 name: iOS CI
@@ -33,7 +33,7 @@ jobs:
     timeout-minutes: 30
     defaults:
       run:
-        working-directory: ios/StarterApp
+        working-directory: ios/PhoneAppTest
 
     steps:
       - uses: actions/checkout@v4
@@ -61,8 +61,8 @@ jobs:
       - name: Cache Tuist dependencies
         uses: actions/cache@v4
         with:
-          path: ios/StarterApp/.build
-          key: ${{ runner.os }}-tuist-${{ hashFiles('ios/StarterApp/Tuist/Package.swift') }}
+          path: ios/PhoneAppTest/.build
+          key: ${{ runner.os }}-tuist-${{ hashFiles('ios/PhoneAppTest/Tuist/Package.swift') }}
           restore-keys: |
             ${{ runner.os }}-tuist-
 
@@ -99,8 +99,8 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild build-for-testing \
-            -workspace StarterApp.xcworkspace \
-            -scheme StarterApp \
+            -workspace PhoneAppTest.xcworkspace \
+            -scheme PhoneAppTest \
             -destination "platform=iOS Simulator,name=iPhone 16,OS=$SIM_OS" \
             CODE_SIGNING_ALLOWED=NO \
             | xcpretty
@@ -110,9 +110,9 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild test-without-building \
-            -workspace StarterApp.xcworkspace \
-            -scheme StarterApp \
+            -workspace PhoneAppTest.xcworkspace \
+            -scheme PhoneAppTest \
             -destination "platform=iOS Simulator,name=iPhone 16,OS=$SIM_OS" \
-            -only-testing:StarterAppTests \
+            -only-testing:PhoneAppTestTests \
             CODE_SIGNING_ALLOWED=NO \
             | xcpretty

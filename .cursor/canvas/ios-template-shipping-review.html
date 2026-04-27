@@ -222,7 +222,7 @@
         This is a <strong>strong production-oriented starter</strong>: Tuist as the iOS source of truth, xcconfig-driven secrets,
         FastAPI with JWKS verification and real RLS migrations, integration tests against local Supabase, and a documented TestFlight path.
         The main friction is <strong>onboarding surface area</strong> (several docs, env name splits, gitignored configs),
-        <strong>template renaming</strong> (many “StarterApp” / <code>com.example</code> touchpoints, no single rename script yet),
+        <strong>template renaming</strong> (many “PhoneAppTest” / <code>com.example</code> touchpoints, no single rename script yet),
         and a few <strong>doc/CI mismatches</strong> plus at least one <strong>workflow bug</strong> called out below.
       </p>
       <div class="scores" role="group" aria-label="Subjective maturity scores out of 10">
@@ -250,7 +250,7 @@
         <ul>
           <li><strong>Generated Xcode projects are gitignored</strong> — must run <code>make ios-gen</code> (or Tuist) before Xcode is useful.</li>
           <li><strong>Local xcconfigs and backend <code>.env</code> are gitignored</strong> — copy from examples; same pattern as CI synthesis.</li>
-          <li><strong>Ruby / Bundler for pretty test output</strong> — <code>make ios-test</code> and <code>make ios-build</code> use <code>bundle exec xcpretty</code> from <code>ios/StarterApp</code>; root README does not front-load <code>bundle install</code>.</li>
+          <li><strong>Ruby / Bundler for pretty test output</strong> — <code>make ios-test</code> and <code>make ios-build</code> use <code>bundle exec xcpretty</code> from <code>ios/PhoneAppTest</code>; root README does not front-load <code>bundle install</code>.</li>
           <li><strong>Multiple “how to run” narratives</strong> — <code>README.md</code>, <code>local-setup.md</code>, <code>backend/README.md</code>, manual multi-terminal flows.</li>
           <li><strong>Env naming mental map</strong> — backend <code>SUPABASE_PUBLIC_ANON_KEY</code> vs iOS / GH secrets as <code>SUPABASE_ANON_KEY</code>.</li>
           <li><strong>Simulator selection</strong> — Makefile heuristic can pick a simulator that disagrees with the selected Xcode SDK (CI documents this class of risk).</li>
@@ -266,7 +266,7 @@
           <li><strong>Privacy manifest</strong> present with tracking declaration, collected data types, UserDefaults reason (PostHog-related).</li>
           <li><strong>ATS / local networking</strong> configured for the local-dev story.</li>
           <li><strong>Capabilities</strong> — Sign in with Apple and In-App Purchase entitlements wired in Tuist.</li>
-          <li><strong>Fastlane + Match</strong> — <code>ios/StarterApp/fastlane/</code>; Makefile targets <code>setup-dist</code>, <code>beta</code>, <code>release</code>; <code>distribute.yml</code> on version tags for TestFlight.</li>
+          <li><strong>Fastlane + Match</strong> — <code>ios/PhoneAppTest/fastlane/</code>; Makefile targets <code>setup-dist</code>, <code>beta</code>, <code>release</code>; <code>distribute.yml</code> on version tags for TestFlight.</li>
           <li><strong>Export compliance</strong> — non-exempt encryption flag set with explanation in project definition.</li>
           <li><strong>Release xcconfig</strong> — dSYM-friendly settings; placeholders for production URLs.</li>
         </ul>
@@ -274,7 +274,7 @@
       <div class="card">
         <h3>Gaps / watch items</h3>
         <ul>
-          <li><strong>UI tests</strong> — still default XCTest scaffold; not exercised in iOS CI (only <code>StarterAppTests</code>), despite README implying broader test CI in one line — align docs or add UITests to the workflow.</li>
+          <li><strong>UI tests</strong> — still default XCTest scaffold; not exercised in iOS CI (only <code>PhoneAppTestTests</code>), despite README implying broader test CI in one line — align docs or add UITests to the workflow.</li>
           <li><strong>Bundle ID coherence</strong> — app id comes from xcconfig; test bundle IDs in <code>Project.swift</code> may drift if only xcconfig is edited.</li>
           <li><strong>Backend deploy</strong> — Docker build / optional GHCR push exists; no included workflow deploys FastAPI to a host (template stops at image).</li>
         </ul>
@@ -340,7 +340,7 @@
       <div class="card">
         <h3>Medium</h3>
         <ul>
-          <li>README claims UI tests “running in CI” — <code>ios-ci.yml</code> only runs <code>StarterAppTests</code>.</li>
+          <li>README claims UI tests “running in CI” — <code>ios-ci.yml</code> only runs <code>PhoneAppTestTests</code>.</li>
           <li>CI comment vs <code>Project.swift</code>: signing disabled via CLI for simulator; verify comments stay accurate.</li>
           <li>Optional GHCR image push gated on <code>PUBLISH_BACKEND_IMAGE</code> — README table can state that explicitly.</li>
         </ul>
@@ -350,12 +350,12 @@
     <section id="next">
       <h2>Next steps — rename / fork automation</h2>
       <div class="card next">
-        <p>Your idea: <strong>one script that renames everything “StarterApp-related” to a user-supplied app name.</strong> A robust script should cover at least:</p>
+        <p>Your idea: <strong>one script that renames everything “PhoneAppTest-related” to a user-supplied app name.</strong> A robust script should cover at least:</p>
         <ul>
           <li><strong>Tuist</strong> — target names, scheme, module imports in tests, <code>Project.swift</code> paths, product name.</li>
-          <li><strong>Directories</strong> — <code>ios/StarterApp/StarterApp</code> → new app folder; test targets folders.</li>
+          <li><strong>Directories</strong> — <code>ios/PhoneAppTest/PhoneAppTest</code> → new app folder; test targets folders.</li>
           <li><strong>Bundle IDs &amp; URL scheme</strong> — <code>Config.example.xcconfig</code>, entitlements, Supabase redirect URLs, <code>APIConfig</code> / Info.plist keys if hardcoded.</li>
-          <li><strong>Swift</strong> — <code>@testable import</code>, app struct name (<code>StarterAppApp</code> → <code>MyAppApp</code>), any string literals.</li>
+          <li><strong>Swift</strong> — <code>@testable import</code>, app struct name (<code>PhoneAppTestApp</code> → <code>MyAppApp</code>), any string literals.</li>
           <li><strong>Repo metadata</strong> — README title, <code>AGENTS.md</code> paths, workflow <code>-only-testing:</code> strings, Fastlane app identifiers.</li>
           <li><strong>Supabase / backend</strong> — cosmetic references only unless you also template Supabase project id.</li>
           <li><strong>Dry-run mode</strong> and <strong>idempotency</strong> — show diff before write; optional backup branch.</li>
@@ -368,10 +368,10 @@
       <h2>Key paths (bookmark)</h2>
       <details open>
         <summary>iOS / Tuist</summary>
-        <span class="path">ios/StarterApp/Project.swift</span>
-        <span class="path">ios/StarterApp/Tuist/Package.swift</span>
-        <span class="path">ios/StarterApp/Config.example.xcconfig</span>
-        <span class="path">ios/StarterApp/fastlane/Fastfile</span>
+        <span class="path">ios/PhoneAppTest/Project.swift</span>
+        <span class="path">ios/PhoneAppTest/Tuist/Package.swift</span>
+        <span class="path">ios/PhoneAppTest/Config.example.xcconfig</span>
+        <span class="path">ios/PhoneAppTest/fastlane/Fastfile</span>
       </details>
       <details>
         <summary>Backend &amp; DB</summary>

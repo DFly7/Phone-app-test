@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  StarterApp
+//  PhoneAppTest
 //
 
 import SwiftUI

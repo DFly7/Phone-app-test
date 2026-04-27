@@ -18,9 +18,9 @@ make sync-models
 Runs `scripts/sync_models.py` inside the backend's `uv` environment. The script:
 1. Scans every `BaseModel` subclass in `backend/app/schemas/`
 2. Generates matching Swift `Decodable & Equatable` structs with correct `CodingKeys` for snake_case fields
-3. Writes the output to `ios/StarterApp/StarterApp/Models/GeneratedModels.swift`
+3. Writes the output to `ios/PhoneAppTest/PhoneAppTest/Models/GeneratedModels.swift`
 
-`GeneratedModels.swift` is auto-included by Tuist's `sources: ["StarterApp/**/*.swift"]` glob — no project file changes needed.
+`GeneratedModels.swift` is auto-included by Tuist's `sources: ["PhoneAppTest/**/*.swift"]` glob — no project file changes needed.
 
 > **Rule:** Never manually edit `GeneratedModels.swift`. Always edit the Pydantic schema and re-run this target.
 
@@ -54,14 +54,14 @@ Starts the full local stack by delegating to `run.sh`: Supabase local instance +
 make ios-gen
 ```
 
-Re-generates the Xcode workspace from the Tuist manifest (`ios/StarterApp/Project.swift`).
+Re-generates the Xcode workspace from the Tuist manifest (`ios/PhoneAppTest/Project.swift`).
 
 **When to use:**
 - After `sync-models` creates the `Models/` folder for the first time
 - After adding/removing any Swift source files or SPM dependencies
 - After changing `Project.swift` or `Tuist/Package.swift`
 
-Runs `tuist generate` inside `ios/StarterApp/`.
+Runs `tuist generate` inside `ios/PhoneAppTest/`.
 
 ---
 

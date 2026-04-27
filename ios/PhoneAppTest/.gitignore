@@ -33,8 +33,8 @@ playground.xcworkspace/xcuserdata/
 # Tuist — generated files, never commit them
 # First-time setup: tuist install && tuist generate
 # After pulling changes that modify Project.swift or Tuist/Package.swift: re-run both commands
-StarterApp.xcodeproj/
-StarterApp.xcworkspace/
+PhoneAppTest.xcodeproj/
+PhoneAppTest.xcworkspace/
 Derived/
 DerivedDataRun/
 

@@ -12,7 +12,7 @@ excluded:
   - Tuist.swift
   - Tuist/Package.swift
   # Generated from Pydantic; formatting owned by scripts/sync_models.py
-  - StarterApp/Models/GeneratedModels.swift
+  - PhoneAppTest/Models/GeneratedModels.swift
 
 line_length:
   warning: 120

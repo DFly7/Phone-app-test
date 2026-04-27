@@ -160,10 +160,10 @@ SCRIPT
 cat > "$LOGSCRIPTS/ios.sh" <<SCRIPT
 #!/usr/bin/env bash
 export PATH="${PANE_PATH}:\$PATH"
-echo "==> iOS Simulator logs (StarterApp)"
+echo "==> iOS Simulator logs (PhoneAppTest)"
 echo ""
 xcrun simctl spawn booted log stream \\
-  --predicate 'process == "StarterApp" AND subsystem == "com.example.StarterApp"' \\
+  --predicate 'process == "PhoneAppTest" AND subsystem == "com.example.phoneapptest"' \\
   --level info 2>&1
 SCRIPT
 

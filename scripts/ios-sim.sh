@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# scripts/ios-sim.sh — Build StarterApp and launch it on an iOS Simulator.
+# scripts/ios-sim.sh — Build PhoneAppTest and launch it on an iOS Simulator.
 #
 # Usage:
 #   ./scripts/ios-sim.sh                  # auto-picks newest iPhone sim
@@ -34,13 +34,13 @@ done
 # ---------------------------------------------------------------------------
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-IOS_DIR="$REPO_ROOT/ios/StarterApp"
+IOS_DIR="$REPO_ROOT/ios/PhoneAppTest"
 cd "$IOS_DIR"
 
-WORKSPACE="StarterApp.xcworkspace"
-SCHEME="StarterApp"
+WORKSPACE="PhoneAppTest.xcworkspace"
+SCHEME="PhoneAppTest"
 DERIVED_DATA="./DerivedDataRun"
-APP_PATH="$DERIVED_DATA/Build/Products/Debug-iphonesimulator/StarterApp.app"
+APP_PATH="$DERIVED_DATA/Build/Products/Debug-iphonesimulator/PhoneAppTest.app"
 
 # ---------------------------------------------------------------------------
 # Prerequisites

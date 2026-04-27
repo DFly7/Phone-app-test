@@ -9,7 +9,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-IOS_DIR="$REPO_ROOT/ios/StarterApp"
+IOS_DIR="$REPO_ROOT/ios/PhoneAppTest"
 FASTLANE_DIR="$IOS_DIR/fastlane"
 
 # ── Colours ──────────────────────────────────────────────────────────────────
@@ -30,7 +30,7 @@ ask()     { echo -n "${BOLD}  $1 ${RESET}"; }
 
 echo ""
 echo "${BOLD}${LINE}${RESET}"
-echo "${BOLD}  iOS StarterApp — Distribution Setup Wizard${RESET}"
+echo "${BOLD}  iOS PhoneAppTest — Distribution Setup Wizard${RESET}"
 echo "${BOLD}${LINE}${RESET}"
 echo ""
 echo "  This wizard will:"
@@ -49,8 +49,8 @@ echo ""
 # 1a. Git status guard — uncommitted Project.swift changes could accidentally
 #     ship without CODE_SIGNING_ALLOWED being removed.
 info "Checking for uncommitted Project.swift changes..."
-if ! git -C "$REPO_ROOT" diff --quiet HEAD -- ios/StarterApp/Project.swift 2>/dev/null; then
-    die "ios/StarterApp/Project.swift has uncommitted changes. Commit or stash them first."
+if ! git -C "$REPO_ROOT" diff --quiet HEAD -- ios/PhoneAppTest/Project.swift 2>/dev/null; then
+    die "ios/PhoneAppTest/Project.swift has uncommitted changes. Commit or stash them first."
 fi
 success "Project.swift is clean"
 

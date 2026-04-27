@@ -1,6 +1,6 @@
 # iOS app
 
-The SwiftUI client lives in **`StarterApp/`**. It is a [Tuist](https://tuist.io/) project: the Xcode project is generated from `Project.swift`, not committed.
+The SwiftUI client lives in **`PhoneAppTest/`**. It is a [Tuist](https://tuist.io/) project: the Xcode project is generated from `Project.swift`, not committed.
 
 ## Quick start
 
@@ -15,10 +15,10 @@ That script refreshes local Supabase/backend URLs in `Config-Debug.xcconfig`, ru
 ## Xcode only
 
 ```sh
-cd StarterApp
+cd PhoneAppTest
 tuist install    # when Tuist/Package.swift dependencies change
-tuist generate   # creates StarterApp.xcodeproj
-open StarterApp.xcodeproj
+tuist generate   # creates PhoneAppTest.xcodeproj
+open PhoneAppTest.xcodeproj
 ```
 
 From the repo root you can also run **`make ios-gen`** to regenerate the project without a full dev stack.

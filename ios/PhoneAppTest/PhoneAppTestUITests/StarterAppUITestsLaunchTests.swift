@@ -1,13 +1,13 @@
 //
-//  StarterAppUITestsLaunchTests.swift
-//  StarterAppUITests
+//  PhoneAppTestUITestsLaunchTests.swift
+//  PhoneAppTestUITests
 //
 //  Created by Darragh Flynn on 30/03/2026.
 //
 
 import XCTest
 
-final class StarterAppUITestsLaunchTests: XCTestCase {
+final class PhoneAppTestUITestsLaunchTests: XCTestCase {
 
     override static var runsForEachTargetApplicationUIConfiguration: Bool {
         true

@@ -23,7 +23,7 @@ import PackageDescription
 #endif
 
 let package = Package(
-    name: "StarterAppPackages",
+    name: "PhoneAppTestPackages",
     dependencies: [
         .package(
             url: "https://github.com/supabase-community/supabase-swift.git",

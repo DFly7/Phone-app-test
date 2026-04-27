@@ -4,9 +4,9 @@ import OSLog
 import RevenueCat
 
 /// Wraps the RevenueCat SDK; mirrors the ``AuthService`` pattern — @Observable, @MainActor,
-/// environment-injected from ``StarterAppApp``.
+/// environment-injected from ``PhoneAppTestApp``.
 ///
-/// Identity is managed externally: ``StarterAppApp`` observes ``AuthService/userId``
+/// Identity is managed externally: ``PhoneAppTestApp`` observes ``AuthService/userId``
 /// and calls ``identify(userId:)`` / ``reset()`` so the two services stay decoupled.
 @Observable
 @MainActor

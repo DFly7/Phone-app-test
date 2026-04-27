@@ -36,7 +36,7 @@
               "locale" : "en_US"
             }
           ],
-          "productID" : "com.example.StarterApp.pro.monthly",
+          "productID" : "com.example.phoneapptest.pro.monthly",
           "recurringSubscriptionPeriod" : "P1M",
           "referenceName" : "Pro Monthly",
           "subscriptionGroupID" : "8F3D2A1C-7E4B-4F9D-A5C0-3B6E9D2F8A4C",

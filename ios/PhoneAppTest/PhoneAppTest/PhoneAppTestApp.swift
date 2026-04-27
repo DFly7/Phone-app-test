@@ -1,6 +1,6 @@
 //
-//  StarterAppApp.swift
-//  StarterApp
+//  PhoneAppTestApp.swift
+//  PhoneAppTest
 //
 //  Created by Darragh Flynn on 30/03/2026.
 //
@@ -11,7 +11,7 @@ import RevenueCat
 import SwiftUI
 
 @main
-struct StarterAppApp: App {
+struct PhoneAppTestApp: App {
     @State private var authService: AuthService
     @State private var purchaseService = PurchaseService()
 

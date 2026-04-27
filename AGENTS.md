@@ -6,10 +6,10 @@ Use this file for repository context. **User instructions in chat and Cursor rul
 
 ## What this repo is
 
-- **iOS app:** SwiftUI, Tuist-generated workspace under `ios/StarterApp/` (`StarterApp.xcworkspace`, scheme `StarterApp`).
+- **iOS app:** SwiftUI, Tuist-generated workspace under `ios/PhoneAppTest/` (`PhoneAppTest.xcworkspace`, scheme `PhoneAppTest`).
 - **Backend:** FastAPI in `backend/` (Python, `uv`, pytest).
 - **Database / auth:** Supabase — migrations and config in `supabase/`.
-- **API contracts:** Pydantic schemas in the backend; Swift models generated into `ios/StarterApp/StarterApp/Models/GeneratedModels.swift` (see `make sync-models` / `make check-models`).
+- **API contracts:** Pydantic schemas in the backend; Swift models generated into `ios/PhoneAppTest/PhoneAppTest/Models/GeneratedModels.swift` (see `make sync-models` / `make check-models`).
 
 ## Skills (project)
 
@@ -18,7 +18,7 @@ Detailed playbooks live under **`.agents/skills/<name>/SKILL.md`**. When a task 
 - **Process / workflow:** `using-superpowers`, `brainstorming`, `writing-plans`, `executing-plans`, `subagent-driven-development`, `dispatching-parallel-agents`, `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `receiving-code-review`, `requesting-code-review`, `finishing-a-development-branch`.
 - **Tuist:** `generated-projects`, `debug-generated-project`.
 - **Data / API:** `supabase-postgres-best-practices` (Postgres, RLS, performance).
-- **Analytics:** `posthog-integration-swift` (PostHog on iOS/macOS), `posthog-feature-flags-ios` (PostHog feature flags on iOS). This app uses **Tuist** — treat upstream `pbxproj` / raw SPM steps in those skills as patterns only; wire packages and settings in `ios/StarterApp/Project.swift` and `Tuist/Package.swift`.
+- **Analytics:** `posthog-integration-swift` (PostHog on iOS/macOS), `posthog-feature-flags-ios` (PostHog feature flags on iOS). This app uses **Tuist** — treat upstream `pbxproj` / raw SPM steps in those skills as patterns only; wire packages and settings in `ios/PhoneAppTest/Project.swift` and `Tuist/Package.swift`.
 - **Subscriptions:** `revenuecat` (in-app purchases / subscriptions).
 - **Anthropic / agents / MCP:** `claude-api` (API/SDK patterns from Python and other runtimes), `doc-coauthoring` (structured co-written docs), `mcp-builder` (author MCP servers), `skill-creator` (package and evaluate skills — overlaps conceptually with Superpowers `writing-skills`; pick one workflow when authoring).
 - **iOS / Swift:** Other folders under `.agents/skills/` (SwiftUI, StoreKit, networking, concurrency, etc.) — open the one that matches the feature or framework in scope.
@@ -41,13 +41,13 @@ Do not invent new top-level conventions that contradict existing patterns in thi
 | **Layout** | **`tests/conftest.py`** — shared **`client`** fixture (`TestClient` as context manager so lifespan teardown runs). **`tests/api/`** — HTTP/route tests (`test_*_routes.py`, `test_health.py`). **`tests/unit/`** — services/config; **`tests/unit/conftest.py`** autouse `isolate_settings_env`. **`tests/integration/`** — real Supabase; **`pytestmark = pytest.mark.integration`**. Config: **`pyproject.toml`** `[tool.pytest.ini_options]` (marker `integration`, `asyncio_mode = "auto"`). |
 | **Conventions** | Files **`test_*.py`**. API tests: **`fastapi.testclient.TestClient`**; prefer shared **`client`** fixture. Integration needs **`SUPABASE_URL`**, **`SUPABASE_PUBLIC_ANON_KEY`**, **`SUPABASE_SERVICE_ROLE_KEY`** (e.g. from `supabase status -o env`). Run separately: `uv run pytest tests/integration/ -v -m integration` — see `.github/workflows/backend-integration.yml` and `tests/integration/` docstrings. |
 
-### iOS (`ios/StarterApp/`)
+### iOS (`ios/PhoneAppTest/`)
 
 | | |
 |--|--|
-| **Run** | Repo root: **`make ios-test`** — `xcodebuild test` on **`StarterApp.xcworkspace`**, scheme **`StarterApp`**, **`-only-testing:StarterAppTests`**, Simulator via **`SIM_ID`** (override: `make ios-test SIM_ID=<udid>`). Output piped through **`xcpretty`**. UI tests: **`make ios-test-ui`** ( **`StarterAppUITests`** ). **`make validate`** runs **`ios-test`** then **`ios-build`**; it does **not** run UI tests. |
-| **Layout** | Tuist (**`Project.swift`**): **`StarterAppTests`** (`.unitTests`, `StarterAppTests/**/*.swift`), **`StarterAppUITests`** (`.uiTests`, `StarterAppUITests/**/*.swift`). |
-| **Conventions** | **Unit:** **Swift Testing** (`import Testing`, `@Suite`, `@Test`, `#expect`), `@testable import StarterApp`; use `@MainActor` on suites when app types require it. **UI:** **XCTest** (`XCUIApplication`, template-style tests). Scheme **`testAction`** currently lists only **`StarterAppTests`**; if **`make ios-test-ui`** misbehaves from CLI, add **`StarterAppUITests`** to the scheme’s Test action in **`Project.swift`**. |
+| **Run** | Repo root: **`make ios-test`** — `xcodebuild test` on **`PhoneAppTest.xcworkspace`**, scheme **`PhoneAppTest`**, **`-only-testing:PhoneAppTestTests`**, Simulator via **`SIM_ID`** (override: `make ios-test SIM_ID=<udid>`). Output piped through **`xcpretty`**. UI tests: **`make ios-test-ui`** ( **`PhoneAppTestUITests`** ). **`make validate`** runs **`ios-test`** then **`ios-build`**; it does **not** run UI tests. |
+| **Layout** | Tuist (**`Project.swift`**): **`PhoneAppTestTests`** (`.unitTests`, `PhoneAppTestTests/**/*.swift`), **`PhoneAppTestUITests`** (`.uiTests`, `PhoneAppTestUITests/**/*.swift`). |
+| **Conventions** | **Unit:** **Swift Testing** (`import Testing`, `@Suite`, `@Test`, `#expect`), `@testable import PhoneAppTest`; use `@MainActor` on suites when app types require it. **UI:** **XCTest** (`XCUIApplication`, template-style tests). Scheme **`testAction`** currently lists only **`PhoneAppTestTests`**; if **`make ios-test-ui`** misbehaves from CLI, add **`PhoneAppTestUITests`** to the scheme’s Test action in **`Project.swift`**. |
 
 ## Supabase MCP (Cursor)
 
@@ -72,7 +72,7 @@ With the Supabase CLI dev stack running, the **same** MCP protocol is served at 
 
 Copy **`.cursor/mcp.json.example`** → **`.cursor/mcp.json`**, replace `YOUR_CLOUD_PROJECT_REF`, and adjust server names. **`.cursor/mcp.json`** is gitignored so tokens or personal URLs are not committed. You can instead configure MCP only in the Cursor UI — the example is for a reproducible team baseline.
 
-Local CLI label **`project_id`** in `supabase/config.toml` (`ios-fastapi-supabase-starter`) is **not** the cloud `project_ref`; it only identifies the local stack.
+Local CLI label **`project_id`** in `supabase/config.toml` (`phone-app-test`) is **not** the cloud `project_ref`; it only identifies the local stack.
 
 ## Verification (run from repo root)
 
@@ -82,7 +82,7 @@ Useful targets:
 
 - `make help` — list all Makefile targets with descriptions.
 - `make backend-test` — backend unit tests (CI-like).
-- `make ios-test` — iOS unit tests (`StarterAppTests`).
+- `make ios-test` — iOS unit tests (`PhoneAppTestTests`).
 - `make lint` — backend Ruff/mypy + SwiftLint.
 
 See `Makefile` for UI tests, Tuist generation, and local dev scripts.

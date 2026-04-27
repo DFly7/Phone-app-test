@@ -8,9 +8,9 @@
 BACKEND_DIR="$REPO_ROOT/backend"
 ENV_FILE="$BACKEND_DIR/.env"
 ENV_EXAMPLE="$BACKEND_DIR/.env.example"
-XCCONFIG="$REPO_ROOT/ios/StarterApp/Config-Debug.xcconfig"
-XCCONFIG_EXAMPLE="$REPO_ROOT/ios/StarterApp/Config.example.xcconfig"
-IOS_DIR="$REPO_ROOT/ios/StarterApp"
+XCCONFIG="$REPO_ROOT/ios/PhoneAppTest/Config-Debug.xcconfig"
+XCCONFIG_EXAMPLE="$REPO_ROOT/ios/PhoneAppTest/Config.example.xcconfig"
+IOS_DIR="$REPO_ROOT/ios/PhoneAppTest"
 IOS_SIM="$REPO_ROOT/scripts/ios-sim.sh"
 
 # ---------------------------------------------------------------------------
@@ -107,7 +107,7 @@ check_config_files() {
     _print_xcconfig "$XCCONFIG"
   else
     printf "  \033[31m✗  MISSING\033[0m\n"
-    printf "     Copy ios/StarterApp/Config.example.xcconfig → Config-Debug.xcconfig\n"
+    printf "     Copy ios/PhoneAppTest/Config.example.xcconfig → Config-Debug.xcconfig\n"
     exit_code=1
   fi
 
@@ -116,7 +116,7 @@ check_config_files() {
     _print_xcconfig "$XCCONFIG_RELEASE"
   else
     printf "  \033[33m⚠  MISSING\033[0m  (only needed for device / TestFlight builds)\n"
-    printf "     Copy ios/StarterApp/Config.example.xcconfig → Config-Release.xcconfig\n"
+    printf "     Copy ios/PhoneAppTest/Config.example.xcconfig → Config-Release.xcconfig\n"
     printf "     and fill in your production DEVELOPMENT_TEAM, bundle ID, URLs, and keys.\n"
   fi
 
@@ -216,7 +216,7 @@ configure_backend_env() {
   upsert_env "$ENV_FILE" "SUPABASE_PUBLIC_ANON_KEY" "$SUPA_ANON_KEY"
 }
 
-# Write/update ios/StarterApp/Config-Debug.xcconfig.
+# Write/update ios/PhoneAppTest/Config-Debug.xcconfig.
 # Requires SUPA_ANON_KEY to be set (call start_supabase first).
 configure_ios_xcconfig() {
   echo "==> Configuring ios/Config-Debug.xcconfig…"

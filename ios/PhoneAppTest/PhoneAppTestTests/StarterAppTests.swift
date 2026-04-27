@@ -1,11 +1,11 @@
 //
-//  StarterAppTests.swift
-//  StarterAppTests
+//  PhoneAppTestTests.swift
+//  PhoneAppTestTests
 //
 
 import Foundation
 import Testing
-@testable import StarterApp
+@testable import PhoneAppTest
 
 // MARK: - AppError
 

@@ -11,7 +11,7 @@ Full local stack for simulator development. No tunnels needed — the simulator 
 1. Starts Supabase, reads the anon key
 2. Writes `backend/.env` (Supabase Docker URL + anon key)
 3. Starts FastAPI via Docker Compose, waits for `/healthz`
-4. Writes `ios/StarterApp/Config-Debug.xcconfig` (backend URL, Supabase URL, anon key)
+4. Writes `ios/PhoneAppTest/Config-Debug.xcconfig` (backend URL, Supabase URL, anon key)
 5. Runs `tuist generate`, then builds and launches the simulator
 
 ```bash

@@ -158,13 +158,13 @@ printf "  %bDistribution%b %b(optional — only needed for beta/release)%b\n" \
   "$BOLD" "$RESET" "$DIM" "$RESET"
 
 check_tool "fastlane" \
-  "cd '$REPO_ROOT/ios/StarterApp' && bundle exec fastlane --version" \
-  "cd ios/StarterApp && bundle install" \
+  "cd '$REPO_ROOT/ios/PhoneAppTest' && bundle exec fastlane --version" \
+  "cd ios/PhoneAppTest && bundle install" \
   "optional"
 
 check_tool "xcpretty" \
-  "cd '$REPO_ROOT/ios/StarterApp' && bundle exec xcpretty --version" \
-  "cd ios/StarterApp && bundle install" \
+  "cd '$REPO_ROOT/ios/PhoneAppTest' && bundle exec xcpretty --version" \
+  "cd ios/PhoneAppTest && bundle install" \
   "optional"
 
 # ---------------------------------------------------------------------------

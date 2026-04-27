@@ -2,7 +2,7 @@ import OSLog
 
 /// Shared loggers for simulator / Console (`subsystem` = app bundle id).
 enum AppLog {
-    private static let subsystem = Bundle.main.bundleIdentifier ?? "StarterApp"
+    private static let subsystem = Bundle.main.bundleIdentifier ?? "PhoneAppTest"
 
     static let general = Logger(subsystem: subsystem, category: "general")
     static let auth = Logger(subsystem: subsystem, category: "auth")

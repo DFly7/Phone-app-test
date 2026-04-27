@@ -25,31 +25,31 @@ check-config: ## Show and validate iOS xcconfig + backend .env (no services need
 # ── iOS ──────────────────────────────────────────────────────────────────────
 
 ios-gen: ## Resolve SPM deps and re-generate the Xcode project
-	cd ios/StarterApp && tuist install && tuist generate
+	cd ios/PhoneAppTest && tuist install && tuist generate
 
 ios-build: ## Build the iOS app for Simulator without running tests (faster CI gate)
 	@[ -n "$(SIM_ID)" ] || (echo "No iPhone simulator found — install one via Xcode ▸ Settings ▸ Platforms"; exit 1)
-	set -o pipefail && cd ios/StarterApp && xcodebuild build \
-		-workspace StarterApp.xcworkspace \
-		-scheme StarterApp \
+	set -o pipefail && cd ios/PhoneAppTest && xcodebuild build \
+		-workspace PhoneAppTest.xcworkspace \
+		-scheme PhoneAppTest \
 		-destination 'platform=iOS Simulator,id=$(SIM_ID)' \
 		2>&1 | bundle exec xcpretty --color
 
 ios-test: ## Run unit tests on Simulator  (override: SIM_ID=<udid>)
 	@[ -n "$(SIM_ID)" ] || (echo "No iPhone simulator found — install one via Xcode ▸ Settings ▸ Platforms"; exit 1)
-	set -o pipefail && cd ios/StarterApp && xcodebuild test \
-		-workspace StarterApp.xcworkspace \
-		-scheme StarterApp \
-		-only-testing:StarterAppTests \
+	set -o pipefail && cd ios/PhoneAppTest && xcodebuild test \
+		-workspace PhoneAppTest.xcworkspace \
+		-scheme PhoneAppTest \
+		-only-testing:PhoneAppTestTests \
 		-destination 'platform=iOS Simulator,id=$(SIM_ID)' \
 		2>&1 | bundle exec xcpretty --color
 
 ios-test-ui: ## Run UI tests on Simulator  (override: SIM_ID=<udid>)
 	@[ -n "$(SIM_ID)" ] || (echo "No iPhone simulator found — install one via Xcode ▸ Settings ▸ Platforms"; exit 1)
-	set -o pipefail && cd ios/StarterApp && xcodebuild test \
-		-workspace StarterApp.xcworkspace \
-		-scheme StarterApp \
-		-only-testing:StarterAppUITests \
+	set -o pipefail && cd ios/PhoneAppTest && xcodebuild test \
+		-workspace PhoneAppTest.xcworkspace \
+		-scheme PhoneAppTest \
+		-only-testing:PhoneAppTestUITests \
 		-destination 'platform=iOS Simulator,id=$(SIM_ID)' \
 		2>&1 | bundle exec xcpretty --color
 
@@ -59,13 +59,13 @@ setup-dist: ## One-time wizard: configure signing, create App Store record, seed
 	./scripts/setup-dist.sh
 
 create-app: ## Create App Store Connect record + register App ID (idempotent)
-	cd ios/StarterApp && bundle exec fastlane create_app
+	cd ios/PhoneAppTest && bundle exec fastlane create_app
 
 beta: ## Build and upload to TestFlight via Fastlane
-	cd ios/StarterApp && bundle exec fastlane beta
+	cd ios/PhoneAppTest && bundle exec fastlane beta
 
 release: ## Submit to App Store via Fastlane (review not triggered automatically)
-	cd ios/StarterApp && bundle exec fastlane release
+	cd ios/PhoneAppTest && bundle exec fastlane release
 
 # ── Models ───────────────────────────────────────────────────────────────────
 
@@ -103,7 +103,7 @@ backend-integration-test: ## Run backend integration tests against local Supabas
 
 lint: ## Same linters as CI: backend (ruff + mypy via uv) + iOS SwiftLint
 	cd backend && uv sync --frozen && uv run ruff check . && uv run ruff format --check . && uv run mypy app
-	cd ios/StarterApp && \
+	cd ios/PhoneAppTest && \
 	  if command -v mise >/dev/null 2>&1; then \
 	    mise exec -- swiftlint lint --strict --config .swiftlint.yml; \
 	  else \

@@ -25,7 +25,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "Starter API"
+    app_name: str = "PhoneAppTest API"
     environment: str = "development"
 
     log_level: str = "DEBUG"

@@ -37,7 +37,7 @@ platform :ios do
   lane :create_app do
     produce(
       app_identifier: ENV.fetch("APP_BUNDLE_ID"),
-      app_name: ENV.fetch("APP_NAME", "StarterApp"),
+      app_name: ENV.fetch("APP_NAME", "PhoneAppTest"),
       language: "English",
       app_version: "1.0",
       sku: ENV.fetch("APP_BUNDLE_ID"),
@@ -63,8 +63,8 @@ platform :ios do
     )
 
     build_app(
-      workspace: "StarterApp.xcworkspace",
-      scheme: "StarterApp",
+      workspace: "PhoneAppTest.xcworkspace",
+      scheme: "PhoneAppTest",
       configuration: "Release",
       export_method: "app-store",
       xcargs: "CODE_SIGNING_ALLOWED=YES CODE_SIGN_STYLE=Manual"
@@ -89,8 +89,8 @@ platform :ios do
     )
 
     build_app(
-      workspace: "StarterApp.xcworkspace",
-      scheme: "StarterApp",
+      workspace: "PhoneAppTest.xcworkspace",
+      scheme: "PhoneAppTest",
       configuration: "Release",
       export_method: "app-store",
       xcargs: "CODE_SIGNING_ALLOWED=YES CODE_SIGN_STYLE=Manual"

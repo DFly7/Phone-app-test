@@ -34,7 +34,7 @@ make dev-no-ios
 3. **`backend/.env`** — upserts `SUPABASE_URL` (Docker host URL) and `SUPABASE_PUBLIC_ANON_KEY`; creates from `.env.example` if missing
 4. **`docker compose up --build -d`** — starts FastAPI on port 8000
 5. **Polls `GET /healthz`** — waits up to 60 s for the backend to be ready
-6. **`ios/StarterApp/Config-Debug.xcconfig`** — upserts `BACKEND_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`; creates from `Config.example.xcconfig` if missing
+6. **`ios/PhoneAppTest/Config-Debug.xcconfig`** — upserts `BACKEND_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`; creates from `Config.example.xcconfig` if missing
 7. **`run-sim.sh`** — builds and launches the app on the newest available iPhone simulator
 
 ## Config files updated automatically
@@ -42,7 +42,7 @@ make dev-no-ios
 | File | Keys written |
 |---|---|
 | `backend/.env` | `SUPABASE_URL`, `SUPABASE_PUBLIC_ANON_KEY` |
-| `ios/StarterApp/Config-Debug.xcconfig` | `BACKEND_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY` |
+| `ios/PhoneAppTest/Config-Debug.xcconfig` | `BACKEND_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY` |
 
 Both files are git-ignored. Other keys (bundle ID, team ID, PostHog, Resend, etc.) are left untouched — set them once and the script won't overwrite them.
 

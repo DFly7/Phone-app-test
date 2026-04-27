@@ -1,0 +1,83 @@
+<h2>Architecture Overview</h2>
+<p class="subtitle">AI Call Test Harness — how the pieces connect</p>
+
+<div class="mockup">
+  <div class="mockup-header">System Architecture</div>
+  <div class="mockup-body" style="padding: 24px; font-family: monospace; font-size: 13px; line-height: 1.6;">
+    <div style="display: flex; gap: 32px; align-items: flex-start; justify-content: center; flex-wrap: wrap;">
+      
+      <!-- iOS App -->
+      <div style="border: 2px solid #60a5fa; border-radius: 12px; padding: 16px; min-width: 220px; background: rgba(96,165,250,0.08);">
+        <div style="text-align:center; font-weight:bold; color:#60a5fa; margin-bottom:12px; font-size:15px;">📱 iOS App</div>
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 8px;">
+          <div style="color:#93c5fd;">CallKitService</div>
+          <div style="color:#888; font-size:11px;">System call UI + audio session</div>
+        </div>
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 8px;">
+          <div style="color:#93c5fd;">PushKitService</div>
+          <div style="color:#888; font-size:11px;">VoIP push → ring the phone</div>
+        </div>
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 8px;">
+          <div style="color:#93c5fd;">CallManager</div>
+          <div style="color:#888; font-size:11px;">State machine (idle→playing→listening→...)</div>
+        </div>
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 8px;">
+          <div style="color:#93c5fd;">SpeechRecognitionService</div>
+          <div style="color:#888; font-size:11px;">SFSpeechRecognizer → text</div>
+        </div>
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 8px;">
+          <div style="color:#93c5fd;">AudioPlayerService</div>
+          <div style="color:#888; font-size:11px;">Plays streamed TTS audio</div>
+        </div>
+        <div>
+          <div style="color:#93c5fd;">WebSocketClient</div>
+          <div style="color:#888; font-size:11px;">Persistent connection during call</div>
+        </div>
+      </div>
+
+      <!-- Arrows -->
+      <div style="display:flex; flex-direction:column; justify-content:center; min-height:300px; gap:12px;">
+        <div style="color:#f59e0b;">── "Call me" POST ──→</div>
+        <div style="color:#a78bfa;">←── VoIP Push ──</div>
+        <div style="color:#34d399;">←─ WebSocket ─→</div>
+        <div style="color:#888; font-size:11px; text-align:center;">(audio + text<br/>bidirectional)</div>
+      </div>
+
+      <!-- Backend -->
+      <div style="border: 2px solid #a78bfa; border-radius: 12px; padding: 16px; min-width: 220px; background: rgba(167,139,250,0.08);">
+        <div style="text-align:center; font-weight:bold; color:#a78bfa; margin-bottom:12px; font-size:15px;">⚡ FastAPI Backend</div>
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 8px;">
+          <div style="color:#c4b5fd;">POST /api/v1/call/trigger</div>
+          <div style="color:#888; font-size:11px;">Sends VoIP push to device</div>
+        </div>
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 8px;">
+          <div style="color:#c4b5fd;">WS /api/v1/call/ws</div>
+          <div style="color:#888; font-size:11px;">Bidirectional call session</div>
+        </div>
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 8px;">
+          <div style="color:#c4b5fd;">LLMProvider (protocol)</div>
+          <div style="color:#888; font-size:11px;">OpenAI default, swappable</div>
+        </div>
+        <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-bottom: 8px;">
+          <div style="color:#c4b5fd;">TTSProvider (protocol)</div>
+          <div style="color:#888; font-size:11px;">ElevenLabs default, swappable</div>
+        </div>
+        <div>
+          <div style="color:#c4b5fd;">CallConfig</div>
+          <div style="color:#888; font-size:11px;">System prompt, max turns, providers</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Flow summary -->
+    <div style="margin-top: 24px; padding: 16px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; text-align: center;">
+      <div style="color: #f59e0b; margin-bottom: 8px;">Call Flow</div>
+      <div style="color: #ccc;">
+        Tap "Call me" → Backend sends VoIP push → Phone rings (CallKit) → User answers →<br/>
+        WebSocket opens → AI speaks (LLM → TTS → stream audio) → User speaks (speech-to-text) →<br/>
+        Transcript sent via WS → AI responds → ... repeat until max turns or hangup
+      </div>
+    </div>
+  </div>
+</div>

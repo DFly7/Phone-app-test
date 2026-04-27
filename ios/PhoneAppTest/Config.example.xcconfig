@@ -1,6 +1,6 @@
 // Copy to Config-Debug.xcconfig and Config-Release.xcconfig (or edit those files directly).
-// ios/StarterApp/.gitignore ignores Config-Debug / Config-Release. If you already committed
-// real keys once, stop tracking them: git rm --cached ios/StarterApp/Config-Debug.xcconfig (and Release).
+// ios/PhoneAppTest/.gitignore ignores Config-Debug / Config-Release. If you already committed
+// real keys once, stop tracking them: git rm --cached ios/PhoneAppTest/Config-Debug.xcconfig (and Release).
 // Use https:/$()/ so // inside URLs is not treated as an xcconfig comment.
 
 // --- Identity (required to build on a device or submit to App Store) ---
