@@ -62,6 +62,12 @@ let project = Project(
                     "UIInterfaceOrientationLandscapeLeft",
                     "UIInterfaceOrientationLandscapeRight",
                 ]),
+                "NSMicrophoneUsageDescription": .string("This app needs your microphone to capture your voice during AI calls."),
+                "NSSpeechRecognitionUsageDescription": .string("This app uses speech recognition during calls."),
+                "UIBackgroundModes": .array([
+                    "voip",
+                    "audio",
+                ]),
             ]),
             sources: ["PhoneAppTest/**/*.swift"],
             resources: [

@@ -6,9 +6,11 @@
 	<array>
 		<string>Default</string>
 	</array>
-	<key>com.apple.developer.in-app-payments</key>
+	<key>aps-environment</key>
+	<string>development</string>
+	<key>com.apple.developer.pushkit.token-list</key>
 	<array>
-		<string>merchant.$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+		<string>voip</string>
 	</array>
 </dict>
 </plist>
