@@ -23,8 +23,11 @@ def _get_apns_auth_token() -> str:
     if not settings.apns_key_path or not settings.apns_key_id or not settings.apns_team_id:
         raise ValueError("APNs credentials not configured (APNS_KEY_PATH, APNS_KEY_ID, APNS_TEAM_ID)")
 
-    with open(settings.apns_key_path) as f:
-        private_key = f.read()
+    try:
+        with open(settings.apns_key_path) as f:
+            private_key = f.read()
+    except FileNotFoundError:
+        raise ValueError(f"APNs key file not found: {settings.apns_key_path}")
 
     token = jwt.encode(
         {"iss": settings.apns_team_id, "iat": int(now)},
@@ -56,8 +59,12 @@ async def send_voip_push(device_token: str, payload: dict | None = None) -> bool
         "apns-expiration": "0",
     }
 
-    async with httpx.AsyncClient(http2=True) as client:
-        resp = await client.post(url, json=apns_payload, headers=headers)
+    try:
+        async with httpx.AsyncClient(http2=True) as client:
+            resp = await client.post(url, json=apns_payload, headers=headers)
+    except httpx.HTTPError as exc:
+        logger.error("voip_push_http_error", error=str(exc), device_token=device_token[:8])
+        return False
 
     if resp.status_code == 200:
         logger.info("voip_push_sent", device_token=device_token[:8])
