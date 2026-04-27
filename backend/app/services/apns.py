@@ -21,13 +21,15 @@ def _get_apns_auth_token() -> str:
 
     settings = get_settings()
     if not settings.apns_key_path or not settings.apns_key_id or not settings.apns_team_id:
-        raise ValueError("APNs credentials not configured (APNS_KEY_PATH, APNS_KEY_ID, APNS_TEAM_ID)")
+        raise ValueError(
+            "APNs credentials not configured (APNS_KEY_PATH, APNS_KEY_ID, APNS_TEAM_ID)"
+        )
 
     try:
         with open(settings.apns_key_path) as f:
             private_key = f.read()
-    except FileNotFoundError:
-        raise ValueError(f"APNs key file not found: {settings.apns_key_path}")
+    except FileNotFoundError as err:
+        raise ValueError(f"APNs key file not found: {settings.apns_key_path}") from err
 
     token = jwt.encode(
         {"iss": settings.apns_team_id, "iat": int(now)},

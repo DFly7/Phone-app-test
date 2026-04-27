@@ -7,6 +7,23 @@
 
 import Foundation
 
+/// Auto-generated from `CallTriggerResponse` (backend/app/schemas).
+struct CallTriggerResponse: Codable, Equatable {
+    let status: String
+    let detail: String?
+}
+
+/// Auto-generated from `DeviceTokenUpdate` (backend/app/schemas).
+struct DeviceTokenUpdate: Codable, Equatable {
+    let apnsDeviceToken: String?
+    let apnsVoipToken: String?
+
+    enum CodingKeys: String, CodingKey {
+        case apnsDeviceToken = "apns_device_token"
+        case apnsVoipToken = "apns_voip_token"
+    }
+}
+
 /// Auto-generated from `ProfileOut` (backend/app/schemas).
 struct ProfileOut: Codable, Equatable {
     let id: UUID
@@ -28,9 +45,13 @@ struct ProfileOut: Codable, Equatable {
 struct ProfileUpdate: Codable, Equatable {
     let displayName: String?
     let avatarUrl: String?
+    let apnsDeviceToken: String?
+    let apnsVoipToken: String?
 
     enum CodingKeys: String, CodingKey {
         case displayName = "display_name"
         case avatarUrl = "avatar_url"
+        case apnsDeviceToken = "apns_device_token"
+        case apnsVoipToken = "apns_voip_token"
     }
 }

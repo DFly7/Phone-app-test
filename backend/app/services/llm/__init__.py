@@ -6,9 +6,7 @@ class LLMProvider(ABC):
     """Abstract base for LLM text generation providers."""
 
     @abstractmethod
-    def generate_response(
-        self, messages: list[dict], system_prompt: str
-    ) -> AsyncIterator[str]:
+    def generate_response(self, messages: list[dict], system_prompt: str) -> AsyncIterator[str]:
         """Stream text chunks from the LLM."""
         ...
 

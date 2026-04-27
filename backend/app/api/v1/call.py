@@ -1,10 +1,11 @@
 """Call endpoints — trigger VoIP push and WebSocket call session."""
 
+from typing import Any, cast
+
 import jwt
 from fastapi import APIRouter, Depends, HTTPException, WebSocket
 
 from app.core.auth import AuthenticatedClient, _get_jwk_manager, get_authenticated_client
-from app.core.config import get_settings
 from app.schemas.call import CallTriggerResponse, DeviceTokenUpdate
 from app.services.apns import send_voip_push
 from app.services.call_session import CallSessionManager
@@ -33,17 +34,13 @@ async def trigger_call(
     """Send a VoIP push to the authenticated user's device to start a call."""
     user_id = auth.payload["sub"]
     res = await (
-        auth.client.table("profiles")
-        .select("apns_voip_token")
-        .eq("id", user_id)
-        .limit(1)
-        .execute()
+        auth.client.table("profiles").select("apns_voip_token").eq("id", user_id).limit(1).execute()
     )
-    rows = res.data or []
+    rows: list[dict[str, Any]] = cast(list[dict[str, Any]], res.data or [])
     if not rows or not rows[0].get("apns_voip_token"):
         raise HTTPException(status_code=400, detail="No VoIP token registered for this user.")
 
-    token = rows[0]["apns_voip_token"]
+    token: str = rows[0]["apns_voip_token"]
     success = await send_voip_push(token, payload={"aps": {}, "user_id": user_id})
     if not success:
         raise HTTPException(status_code=502, detail="Failed to send VoIP push.")

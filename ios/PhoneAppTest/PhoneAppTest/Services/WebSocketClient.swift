@@ -109,6 +109,7 @@ enum CallMessage: Codable {
         case isFinal = "is_final"
     }
 
+    // swiftlint:disable:next cyclomatic_complexity
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         let type = try container.decode(String.self, forKey: .type)
@@ -139,10 +140,14 @@ enum CallMessage: Codable {
         case "call_ended":
             self = .callEnded(reason: try container.decode(String.self, forKey: .reason))
         default:
-            throw DecodingError.dataCorruptedError(forKey: .type, in: container, debugDescription: "Unknown message type: \(type)")
+            throw DecodingError.dataCorruptedError(
+                forKey: .type, in: container,
+                debugDescription: "Unknown message type: \(type)"
+            )
         }
     }
 
+    // swiftlint:disable:next cyclomatic_complexity
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         switch self {

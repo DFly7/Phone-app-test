@@ -94,11 +94,13 @@ class CallSessionManager:
 
         # STT
         result = await self._stt.transcribe(audio_data)
-        await self._send({
-            "type": "user_transcript",
-            "text": result.text,
-            "is_final": result.is_final,
-        })
+        await self._send(
+            {
+                "type": "user_transcript",
+                "text": result.text,
+                "is_final": result.is_final,
+            }
+        )
 
         if not result.text.strip():
             await self._send({"type": "ai_done"})

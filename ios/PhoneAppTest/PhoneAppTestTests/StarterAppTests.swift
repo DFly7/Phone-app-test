@@ -87,7 +87,7 @@ struct GeneratedModelsEncodingTests {
 
     @Test("ProfileUpdate uses snake_case keys")
     func profileUpdateSnakeCaseKeys() throws {
-        let update = ProfileUpdate(displayName: "Alice", avatarUrl: nil)
+        let update = ProfileUpdate(displayName: "Alice", avatarUrl: nil, apnsDeviceToken: nil, apnsVoipToken: nil)
         let data = try encoder.encode(update)
         let json = try JSONSerialization.jsonObject(with: data) as? [String: Any]
         // Key must be snake_case to match the FastAPI schema
@@ -143,4 +143,3 @@ struct GeneratedModelsDecodingTests {
         #expect(profile.displayName == nil)
     }
 }
-

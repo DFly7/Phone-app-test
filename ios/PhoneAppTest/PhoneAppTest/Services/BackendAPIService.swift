@@ -11,6 +11,17 @@ struct SecureTestResponseBody: Decodable, Equatable {
     }
 }
 
+/// Device token payload for `PATCH /api/v1/call/device-tokens` (file scope avoids SwiftLint nesting).
+private struct DeviceTokenPayload: Encodable {
+    let apnsDeviceToken: String?
+    let apnsVoipToken: String?
+
+    enum CodingKeys: String, CodingKey {
+        case apnsDeviceToken = "apns_device_token"
+        case apnsVoipToken = "apns_voip_token"
+    }
+}
+
 /// Calls the FastAPI backend using the Supabase JWT (`Authorization: Bearer …`).
 enum BackendAPIService {
     typealias SecureTestResponse = SecureTestResponseBody
@@ -107,7 +118,10 @@ enum BackendAPIService {
         avatarUrl: String? = nil,
         accessToken: String?
     ) async throws -> ProfileOut {
-        let payload = ProfileUpdate(displayName: displayName, avatarUrl: avatarUrl)
+        let payload = ProfileUpdate(
+            displayName: displayName, avatarUrl: avatarUrl,
+            apnsDeviceToken: nil, apnsVoipToken: nil
+        )
         let body = try encoder.encode(payload)
         let data = try await request(
             method: "PATCH",
@@ -125,11 +139,7 @@ enum BackendAPIService {
         voipToken: String? = nil,
         accessToken: String?
     ) async throws {
-        struct Payload: Encodable {
-            let apns_device_token: String?
-            let apns_voip_token: String?
-        }
-        let body = try encoder.encode(Payload(apns_device_token: apnsToken, apns_voip_token: voipToken))
+        let body = try encoder.encode(DeviceTokenPayload(apnsDeviceToken: apnsToken, apnsVoipToken: voipToken))
         _ = try await request(
             method: "PATCH",
             path: "api/v1/call/device-tokens",

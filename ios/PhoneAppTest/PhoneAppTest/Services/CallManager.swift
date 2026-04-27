@@ -90,6 +90,7 @@ final class CallManager {
         }
     }
 
+    // swiftlint:disable:next cyclomatic_complexity
     private func handleMessage(_ message: CallMessage) {
         switch message {
         case .callStarted:

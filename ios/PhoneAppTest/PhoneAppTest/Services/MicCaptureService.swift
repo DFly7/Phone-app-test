@@ -38,7 +38,9 @@ final class MicCaptureService {
 
     private func installTap() {
         let inputNode = engine.inputNode
-        let recordingFormat = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: 16000, channels: 1, interleaved: true)!
+        let recordingFormat = AVAudioFormat(
+            commonFormat: .pcmFormatInt16, sampleRate: 16000, channels: 1, interleaved: true
+        )!
         let outputFormat = inputNode.outputFormat(forBus: 0)
 
         guard let converter = AVAudioConverter(from: outputFormat, to: recordingFormat) else {
@@ -64,7 +66,9 @@ final class MicCaptureService {
             }
 
             let frameCount = AVAudioFrameCount(recordingFormat.sampleRate * 0.1)
-            guard let convertedBuffer = AVAudioPCMBuffer(pcmFormat: recordingFormat, frameCapacity: frameCount) else { return }
+            guard let convertedBuffer = AVAudioPCMBuffer(
+                pcmFormat: recordingFormat, frameCapacity: frameCount
+            ) else { return }
             var error: NSError?
             converter.convert(to: convertedBuffer, error: &error) { _, outStatus in
                 outStatus.pointee = .haveData
@@ -97,8 +101,8 @@ final class MicCaptureService {
         guard frameCount > 0 else { return 0 }
         let ptr = data[0]
         var sum: Float = 0
-        for i in 0 ..< frameCount {
-            sum += ptr[i] * ptr[i]
+        for idx in 0 ..< frameCount {
+            sum += ptr[idx] * ptr[idx]
         }
         return sqrt(sum / Float(frameCount))
     }

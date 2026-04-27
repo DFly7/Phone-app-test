@@ -60,7 +60,9 @@ class Settings(BaseSettings):
     )
 
     # ── AI Call settings ─────────────────────────────────────────────────
-    call_system_prompt: str = "You are a helpful AI assistant on a phone call. Be conversational and concise."
+    call_system_prompt: str = (
+        "You are a helpful AI assistant on a phone call. Be conversational and concise."
+    )
     call_max_turns: int = Field(default=0, ge=0)
     call_llm_provider: str = "openai"
     call_tts_provider: str = "elevenlabs"
