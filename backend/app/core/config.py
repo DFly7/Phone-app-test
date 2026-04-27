@@ -59,6 +59,21 @@ class Settings(BaseSettings):
         validation_alias="ALLOWED_ORIGINS",
     )
 
+    # ── AI Call settings ─────────────────────────────────────────────────
+    call_system_prompt: str = "You are a helpful AI assistant on a phone call. Be conversational and concise."
+    call_max_turns: int = Field(default=0, ge=0)
+    call_llm_provider: str = "openai"
+    call_tts_provider: str = "elevenlabs"
+    call_stt_provider: str = "whisper"
+    llm_model: str = "gpt-4o"
+    openai_api_key: OptionalStr = None
+    elevenlabs_api_key: OptionalStr = None
+    elevenlabs_voice_id: OptionalStr = None
+    apns_key_path: OptionalStr = None
+    apns_key_id: OptionalStr = None
+    apns_team_id: OptionalStr = None
+    app_bundle_id: OptionalStr = None
+
     @computed_field
     def debug(self) -> bool:
         return self.environment != "production"
