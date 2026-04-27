@@ -9,7 +9,7 @@ struct RootView: View {
             if authService.isCheckingInitialSession {
                 ProgressView("Loading…")
             } else if authService.isAuthenticated {
-                ContentView()
+                Text("Call Test View — coming soon")
             } else {
                 signedOutPrompt
             }
@@ -25,7 +25,7 @@ struct RootView: View {
 
     private var signedOutPrompt: some View {
         VStack(spacing: 24) {
-            Text("Starter")
+            Text("AI Call Test")
                 .font(.largeTitle.bold())
             Text("Sign in to continue")
                 .foregroundStyle(.secondary)
@@ -34,14 +34,4 @@ struct RootView: View {
         }
         .padding()
     }
-}
-
-#Preview("Signed out") {
-    RootView()
-        .environment(AuthService.previewSignedOut)
-}
-
-#Preview("Signed in") {
-    RootView()
-        .environment(AuthService.previewAuthenticated)
 }

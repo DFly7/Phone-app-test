@@ -35,7 +35,6 @@ let project = Project(
                 "PostHogAPIKey": "$(POSTHOG_API_KEY)",
                 "PostHogHost": "$(POSTHOG_HOST)",
                 "PostHogEnabled": "$(POSTHOG_ENABLED)",
-                "RevenueCatAPIKey": "$(REVENUECAT_API_KEY)",
                 // Supabase auth deep-link redirect scheme.
                 // Uses PRODUCT_BUNDLE_IDENTIFIER so renaming the app bundle
                 // automatically keeps the scheme in sync. APIConfig reads this
@@ -73,7 +72,6 @@ let project = Project(
             dependencies: [
                 .external(name: "Supabase"),
                 .external(name: "PostHog"),
-                .external(name: "RevenueCat"),
             ],
             settings: .settings(
                 base: [

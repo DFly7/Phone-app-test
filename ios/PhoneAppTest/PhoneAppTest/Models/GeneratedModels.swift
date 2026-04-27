@@ -7,37 +7,6 @@
 
 import Foundation
 
-/// POST /me/notes request body.
-struct NoteIn: Codable, Equatable {
-    let title: String
-    let body: String?
-}
-
-/// Auto-generated from `NoteOut` (backend/app/schemas).
-struct NoteOut: Codable, Equatable {
-    let id: UUID
-    let userId: UUID
-    let title: String
-    let body: String?
-    let createdAt: Date
-    let updatedAt: Date
-
-    enum CodingKeys: String, CodingKey {
-        case id
-        case userId = "user_id"
-        case title
-        case body
-        case createdAt = "created_at"
-        case updatedAt = "updated_at"
-    }
-}
-
-/// PATCH /me/notes/{id} request body — all fields optional (partial update).
-struct NoteUpdate: Codable, Equatable {
-    let title: String?
-    let body: String?
-}
-
 /// Auto-generated from `ProfileOut` (backend/app/schemas).
 struct ProfileOut: Codable, Equatable {
     let id: UUID
