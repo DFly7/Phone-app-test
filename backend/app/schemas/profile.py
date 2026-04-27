@@ -19,3 +19,5 @@ class ProfileUpdate(BaseModel):
 
     display_name: str | None = Field(None, max_length=100)
     avatar_url: str | None = Field(None, max_length=2048)
+    apns_device_token: str | None = Field(None, max_length=200)
+    apns_voip_token: str | None = Field(None, max_length=200)
