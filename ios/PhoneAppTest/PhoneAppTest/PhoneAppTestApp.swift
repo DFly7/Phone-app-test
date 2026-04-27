@@ -5,6 +5,13 @@ import SwiftUI
 @main
 struct PhoneAppTestApp: App {
     @State private var authService: AuthService
+    @State private var callKitService: CallKitService
+    @State private var webSocket: WebSocketClient
+    @State private var mic: MicCaptureService
+    @State private var audioPlayer: AudioStreamPlayer
+    @State private var callManager: CallManager
+    @State private var deviceTokenService: DeviceTokenService
+    @State private var pushKitService: PushKitService?
 
     init() {
         Self.configurePostHogIfNeeded()
@@ -12,14 +19,23 @@ struct PhoneAppTestApp: App {
         guard let url = URL(string: APIConfig.supabaseURL) else {
             fatalError("Invalid Supabase URL in config")
         }
-        _authService = State(
-            initialValue: AuthService(supabaseURL: url, supabaseAnonKey: APIConfig.supabaseAnonKey)
-        )
+        let auth = AuthService(supabaseURL: url, supabaseAnonKey: APIConfig.supabaseAnonKey)
+        _authService = State(initialValue: auth)
+
+        let callKit = CallKitService()
+        let ws = WebSocketClient()
+        let micCapture = MicCaptureService()
+        let player = AudioStreamPlayer()
+        let manager = CallManager(callKit: callKit, webSocket: ws, mic: micCapture, audioPlayer: player)
+        _callKitService = State(initialValue: callKit)
+        _webSocket = State(initialValue: ws)
+        _mic = State(initialValue: micCapture)
+        _audioPlayer = State(initialValue: player)
+        _callManager = State(initialValue: manager)
+        _deviceTokenService = State(initialValue: DeviceTokenService())
+
         let supabaseHost = url.host ?? url.absoluteString
-        let posthogOn = APIConfig.isPostHogConfigured
-        AppLog.general.info(
-            "App init — Supabase host=\(supabaseHost, privacy: .public), PostHog=\(posthogOn, privacy: .public)"
-        )
+        AppLog.general.info("App init — Supabase host=\(supabaseHost, privacy: .public)")
     }
 
     private static func configurePostHogIfNeeded() {
@@ -40,6 +56,31 @@ struct PhoneAppTestApp: App {
         WindowGroup {
             RootView()
                 .environment(authService)
+                .environment(callManager)
+                .task {
+                    let token = { [authService] in authService.accessToken }
+                    callManager.setAccessTokenProvider(token)
+
+                    callKitService.onCallAnswered = { [callManager] _ in
+                        callManager.startCall()
+                    }
+                    callKitService.onCallEnded = { [callManager] _ in
+                        callManager.endCall()
+                    }
+
+                    let dts = deviceTokenService
+                    let cks = callKitService
+                    let pks = PushKitService(callKit: cks, deviceTokenService: dts)
+                    pks.setAccessTokenProvider(token)
+                    pushKitService = pks
+
+                    deviceTokenService.registerForPushNotifications()
+                }
+                .task(id: authService.userId) {
+                    if authService.userId != nil {
+                        await deviceTokenService.uploadTokens(accessToken: authService.accessToken)
+                    }
+                }
                 .onOpenURL { url in
                     let scheme = url.scheme ?? "nil"
                     let host = url.host ?? "nil"

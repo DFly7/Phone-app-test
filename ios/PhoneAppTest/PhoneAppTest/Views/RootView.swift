@@ -9,7 +9,7 @@ struct RootView: View {
             if authService.isCheckingInitialSession {
                 ProgressView("Loading…")
             } else if authService.isAuthenticated {
-                Text("Call Test View — coming soon")
+                CallTestView()
             } else {
                 signedOutPrompt
             }
