@@ -125,6 +125,7 @@ final class CallManager {
             audioPlayer.stop()
             webSocket.disconnect()
             state = .done
+            callKit.endCall()
 
         default:
             break
