@@ -118,4 +118,32 @@ enum BackendAPIService {
         return try decode(ProfileOut.self, from: data)
     }
 
+    // MARK: - Call
+
+    static func uploadDeviceTokens(
+        apnsToken: String? = nil,
+        voipToken: String? = nil,
+        accessToken: String?
+    ) async throws {
+        struct Payload: Encodable {
+            let apns_device_token: String?
+            let apns_voip_token: String?
+        }
+        let body = try encoder.encode(Payload(apns_device_token: apnsToken, apns_voip_token: voipToken))
+        _ = try await request(
+            method: "PATCH",
+            path: "api/v1/call/device-tokens",
+            bodyData: body,
+            accessToken: accessToken
+        )
+    }
+
+    static func triggerCall(accessToken: String?) async throws {
+        _ = try await request(
+            method: "POST",
+            path: "api/v1/call/trigger",
+            accessToken: accessToken
+        )
+    }
+
 }

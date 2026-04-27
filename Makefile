@@ -25,7 +25,7 @@ check-config: ## Show and validate iOS xcconfig + backend .env (no services need
 # ── iOS ──────────────────────────────────────────────────────────────────────
 
 ios-gen: ## Resolve SPM deps and re-generate the Xcode project
-	cd ios/PhoneAppTest && tuist install && tuist generate
+	cd ios/PhoneAppTest && tuist install && tuist generate --no-open
 
 ios-build: ## Build the iOS app for Simulator without running tests (faster CI gate)
 	@[ -n "$(SIM_ID)" ] || (echo "No iPhone simulator found — install one via Xcode ▸ Settings ▸ Platforms"; exit 1)
