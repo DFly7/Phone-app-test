@@ -47,13 +47,17 @@ final class MicCaptureService {
             return
         }
 
+        // Capture actor-isolated values before entering the non-isolated tap closure
+        let isMonitoring = isMonitoringOnly
+        let threshold = interruptionThreshold
+
         inputNode.installTap(onBus: 0, bufferSize: 1600, format: outputFormat) { [weak self] buffer, _ in
             guard let self else { return }
 
             let rms = Self.rms(buffer: buffer)
 
-            if self.isMonitoringOnly {
-                if rms > self.interruptionThreshold {
+            if isMonitoring {
+                if rms > threshold {
                     Task { @MainActor in self.onInterrupt?() }
                 }
                 return

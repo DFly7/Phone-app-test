@@ -13,6 +13,7 @@ final class WebSocketClient {
     private(set) var state: State = .disconnected
     var onMessage: ((CallMessage) -> Void)?
 
+    private var session: URLSession?
     private var task: URLSessionWebSocketTask?
 
     func connect(token: String) {
@@ -29,8 +30,8 @@ final class WebSocketClient {
             return
         }
 
-        let session = URLSession(configuration: .default)
-        task = session.webSocketTask(with: url)
+        session = URLSession(configuration: .default)
+        task = session!.webSocketTask(with: url)
         task?.resume()
         state = .connected
         AppLog.call.info("WebSocket connected")
@@ -55,6 +56,8 @@ final class WebSocketClient {
     func disconnect() {
         task?.cancel(with: .normalClosure, reason: nil)
         task = nil
+        session?.invalidateAndCancel()
+        session = nil
         state = .disconnected
         AppLog.call.info("WebSocket disconnected")
     }
