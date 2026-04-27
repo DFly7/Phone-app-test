@@ -75,6 +75,7 @@ class Settings(BaseSettings):
     apns_key_id: OptionalStr = None
     apns_team_id: OptionalStr = None
     app_bundle_id: OptionalStr = None
+    apns_use_sandbox: bool = True
 
     @computed_field
     def debug(self) -> bool:
@@ -112,6 +113,7 @@ class Settings(BaseSettings):
         "enable_metrics",
         "rate_limit_enabled",
         "log_request_body",
+        "apns_use_sandbox",
         mode="before",
     )
     @classmethod

@@ -43,7 +43,7 @@ final class PushKitService: NSObject, PKPushRegistryDelegate {
             return
         }
         AppLog.call.info("VoIP push received")
-        Task { @MainActor in
+        MainActor.assumeIsolated {
             callKit.reportIncomingCall()
         }
         completion()

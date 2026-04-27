@@ -49,7 +49,11 @@ async def send_voip_push(device_token: str, payload: dict | None = None) -> bool
         raise ValueError("APP_BUNDLE_ID not configured")
 
     # Use sandbox for development, production for release
-    host = "https://api.sandbox.push.apple.com"
+    host = (
+        "https://api.sandbox.push.apple.com"
+        if settings.apns_use_sandbox
+        else "https://api.push.apple.com"
+    )
     url = f"{host}/3/device/{device_token}"
 
     apns_payload = payload or {"aps": {}, "type": "call"}

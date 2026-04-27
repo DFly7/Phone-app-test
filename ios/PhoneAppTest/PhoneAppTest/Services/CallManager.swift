@@ -38,7 +38,7 @@ final class CallManager {
     }
 
     func startCall() {
-        guard state == .idle else { return }
+        guard state == .idle || state == .done else { return }
         state = .connecting
         AppLog.call.info("Call starting — connecting WebSocket")
 
